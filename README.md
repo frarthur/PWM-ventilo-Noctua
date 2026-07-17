@@ -44,7 +44,7 @@ All with an **embedded web interface**: live temperature and speed, 30 min histo
 
 **Power flow**: USB 5 V → step-up → 12 V (fan) → buck → 5 V (ESP32). Fan, ESP32, and converters share a common GND.
 
-![DC-DC MT3608](docs/DC-DC%20MT3608.jpg)  ![Buck DC-DC 5V](docs/Buck%20DC-DC%205v.jpg)
+<img src="docs/DC-DC%20MT3608.jpg" width="250" />  <img src="docs/Buck%20DC-DC%205v.jpg" width="250" />
 
 **Important**: fan GND and ESP32 GND must be common. The tach wire is open-collector (internal pull-up enabled in code).
 
