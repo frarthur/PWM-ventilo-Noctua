@@ -26,7 +26,9 @@ All with an **embedded web interface**: live temperature and speed, 30 min histo
 | Item | Detail |
 |---|---|
 | ESP32 | "ESP32 Dev Module" type board |
-| Fan | Noctua 4-pin (PWM), powered from 12 V (or 5 V depending on model) |
+| Fan | Noctua 4-pin (PWM), powered from 12 V |
+| Step-up converter | boosts USB 5 V → 12 V for the fan |
+| Buck converter | steps down 12 V → 5 V to power the ESP32 |
 | Potentiometer | 10 kΩ between 3V3 and GND, wiper on GPIO34 |
 | Switch | between GPIO27 and 3V3 (or GND, configurable) |
 | Transistor (optional) | if a level-shifter/transistor sits on the PWM line → enable `PWM_INVERTED` |
@@ -39,6 +41,10 @@ All with an **embedded web interface**: live temperature and speed, 30 min histo
 | Tachometer | 33 |
 | Manual/auto switch | 27 |
 | Potentiometer | 34 |
+
+**Power flow**: USB 5 V → step-up → 12 V (fan) → buck → 5 V (ESP32). Fan, ESP32, and converters share a common GND.
+
+![DC-DC MT3608](docs/DC-DC%20MT3608.jpg)  ![Buck DC-DC 5V](docs/Buck%20DC-DC%205v.jpg)
 
 **Important**: fan GND and ESP32 GND must be common. The tach wire is open-collector (internal pull-up enabled in code).
 
