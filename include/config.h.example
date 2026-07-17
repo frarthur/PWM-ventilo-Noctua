@@ -1,0 +1,37 @@
+#pragma once
+
+// Copier ce fichier en "config.h" et remplir avec vos valeurs
+// Copy this file to "config.h" and fill in your values
+
+// ==================== WIFI ====================
+const char* WIFI_SSID     = "MonSSID";
+const char* WIFI_PASSWORD = "MonMotDePasse";
+
+// IP du PC qui fournit les temperatures (CoreTemp remote server)
+// IP of the PC providing temperatures (CoreTemp remote server)
+const char* PC_IP         = "192.168.1.100";
+
+// ==================== PINOUT ====================
+const int PWM_PIN       = 25;
+const int TACH_PIN      = 33;
+const int SWITCH_PIN    = 27;
+const int POT_PIN       = 34;
+
+// ==================== CABLAGE / WIRING ====================
+// Decommenter UNE seule ligne selon le cablage du switch (ferme = mode auto)
+// Uncomment ONE line depending on switch wiring (closed = auto mode)
+#define SWITCH_TO_3V3        // switch entre GPIO et 3V3 / between GPIO and 3V3
+// #define SWITCH_TO_GND     // switch entre GPIO et GND / between GPIO and GND
+
+// Decommenter si le potentiometre fonctionne a l'envers
+// Uncomment if the potentiometer works backwards
+// #define POT_INVERTED
+
+// Decommenter si le PWM passe par un transistor qui inverse le signal
+// Uncomment if PWM goes through a transistor that inverts the signal
+// #define PWM_INVERTED
+
+// ==================== LANGUE / LANGUAGE ====================
+// Decommenter UNE seule ligne / Uncomment ONE line
+#define LANG_FR
+// #define LANG_EN
